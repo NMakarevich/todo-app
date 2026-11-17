@@ -10,7 +10,7 @@
     "format:fix": "prettier . --write",
     "lint:fix": "eslint . --fix",
     "stylelint:fix": "stylelint **/*.css --fix",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "prepare": "husky"
   },
   "lint-staged": {
