@@ -1,6 +1,6 @@
 import { routes } from '../../routes.ts';
 
-export default function router() {
+export default function routerMatcher() {
   const path = window.location.pathname.slice(1).split('/');
 
   const outlet = document.getElementById('outlet');
