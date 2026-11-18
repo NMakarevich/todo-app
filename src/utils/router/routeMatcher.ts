@@ -1,6 +1,6 @@
 import { routes } from '../../routes.ts';
 
-export default function routerMatcher() {
+export default function routeMatcher() {
   if (!routes.length) {
     return;
   }
