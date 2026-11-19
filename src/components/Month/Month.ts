@@ -1,0 +1,65 @@
+import { getFromLocalStorage } from '../../utils/localStorage.ts';
+import './Month.css';
+
+export const getMonthData = (
+  year: number,
+  month: number
+): { startOffset: number; daysInMonth: number } => {
+  const firstDay = new Date(year, month - 1, 1);
+  let startOffset = firstDay.getDay() - 1;
+  if (startOffset === -1) {
+    startOffset = 6;
+  }
+  const daysInMonth = new Date(year, month, 0).getDate();
+
+  return { startOffset, daysInMonth };
+};
+
+export const createMonth = (year: number, month: number): HTMLElement => {
+  const container = document.createElement('div');
+  container.className = 'month-container';
+
+  const headerRow = document.createElement('div');
+  headerRow.className = 'month-header';
+
+  const weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+  weekDays.forEach((day) => {
+    const dayName = document.createElement('div');
+    dayName.className = 'month-day-name';
+    dayName.textContent = day;
+    headerRow.append(dayName);
+  });
+
+  container.append(headerRow);
+
+  const grid = document.createElement('div');
+  grid.className = 'month-grid';
+
+  const { startOffset, daysInMonth } = getMonthData(year, month);
+  const todos = getFromLocalStorage<Record<string, unknown>>('todos', {});
+
+  for (let i = 0; i < startOffset; i++) {
+    const emptyCell = document.createElement('div');
+    emptyCell.className = 'month-empty-cell';
+    grid.append(emptyCell);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dayCell = document.createElement('div');
+    dayCell.className = 'month-day-cell';
+    dayCell.textContent = String(day);
+
+    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+    if (todos && todos[dateKey]) {
+      dayCell.classList.add('has-todos');
+    }
+
+    grid.append(dayCell);
+  }
+
+  container.append(grid);
+
+  return container;
+};
