@@ -1,0 +1,22 @@
+.todo-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #e3edf9;
+  border-radius: 8px;
+}
+
+.button {
+  padding: 0.5rem;
+  background-color: #1d63b8;
+  border-color: transparent;
+  border-radius: 6px;
+  color: #fff;
+  transition: background-color 0.3s;
+}
+
+.button:hover {
+  background-color: #154c8f;
+}
