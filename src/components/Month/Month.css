@@ -1,0 +1,33 @@
+.month-container {
+  width: 100%;
+  background-color: #e3edf9;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.month-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.5rem;
+}
+
+.month-day-name {
+  text-align: center;
+  font-weight: 600;
+  color: #555;
+  font-size: 0.85rem;
+}
+
+.month-day-name.weekend-text {
+  color: #d32f2f;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.month-empty-cell {
+  background-color: transparent;
+}

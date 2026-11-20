@@ -1,16 +1,18 @@
 import './Date.css';
 
-export const createDate = (dateString: string): HTMLElement => {
-  const container = document.createElement('div');
-  container.className = 'date-container';
+export const createDate = (date: Date, taskCount: number): HTMLElement => {
+  const cell = document.createElement('div');
+  cell.className = 'month-day-cell';
+  cell.textContent = String(date.getDate());
 
-  const formattedDate = new Date(dateString).toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  const dayOfWeek = date.getDay();
+  if (dayOfWeek === 0 || dayOfWeek === 6) {
+    cell.classList.add('weekend');
+  }
 
-  container.textContent = formattedDate;
+  if (taskCount > 0) {
+    cell.classList.add('has-todos');
+  }
 
-  return container;
+  return cell;
 };
