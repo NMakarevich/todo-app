@@ -2,17 +2,14 @@ import { getFromLocalStorage } from '../../utils/localStorage.ts';
 import { createDate } from '../Date/Date.ts';
 import './Month.css';
 
-export const getMonthData = (
-  year: number,
-  month: number
-): { startOffset: number; daysInMonth: number } => {
+export const getMonthData = (year: number, month: number): { startOffset: number; daysInMonth: number } => {
   const firstDay = new Date(year, month - 1, 1);
   let startOffset = firstDay.getDay() - 1;
   if (startOffset === -1) {
     startOffset = 6;
   }
   const daysInMonth = new Date(year, month, 0).getDate();
-
+  
   return { startOffset, daysInMonth };
 };
 
@@ -24,7 +21,7 @@ export const createMonth = (year: number, month: number): HTMLElement => {
   headerRow.className = 'month-header';
 
   const weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-
+  
   weekDays.forEach((day, index) => {
     const dayName = document.createElement('div');
     dayName.className = 'month-day-name';
@@ -52,10 +49,10 @@ export const createMonth = (year: number, month: number): HTMLElement => {
   for (let day = 1; day <= daysInMonth; day++) {
     const currentDate = new Date(year, month - 1, day);
     const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
+    
     const taskCount = todos && todos[dateKey] ? todos[dateKey].length : 0;
     const dateCell = createDate(currentDate, taskCount);
-
+    
     grid.append(dateCell);
   }
 
