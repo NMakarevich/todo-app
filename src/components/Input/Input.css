@@ -18,3 +18,7 @@
   border-color: #8db5e3;
   outline: none;
 }
+
+.input.invalid {
+  border-color: #e06c75;
+}
