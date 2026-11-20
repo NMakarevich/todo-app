@@ -16,7 +16,7 @@ export default function TodoForm(): HTMLFormElement {
   input.minLength = MIN_TODO_LENGTH;
   input.maxLength = MAX_TODO_LENGTH;
 
-  const checkbox = Checkbox('is-done', 'Задача выполнена');
+  const checkbox = Checkbox('Задача выполнена');
 
   const createTodoBtn = document.createElement('button');
   createTodoBtn.classList.add('button', 'todo-submit');
