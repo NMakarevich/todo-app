@@ -1,0 +1,20 @@
+.input {
+  padding: 1rem 0.5rem;
+  max-width: 400px;
+  min-width: 200px;
+  width: 100%;
+  background-color: #f4f8fc;
+  border: 1px solid #c9dbf0;
+  border-radius: 6px;
+  color: #333;
+  transition: border-color 0.3s;
+}
+
+.input:hover {
+  border-color: #8db5e3;
+}
+
+.input:focus {
+  border-color: #8db5e3;
+  outline: none;
+}
