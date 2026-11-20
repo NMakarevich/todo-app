@@ -2,6 +2,9 @@ import './TodoForm.css';
 import Checkbox from '../Checkbox/Checkbox.ts';
 import Input from '../Input/Input.ts';
 
+const MIN_TODO_LENGTH = 5;
+const MAX_TODO_LENGTH = 255;
+
 export default function TodoForm(): HTMLFormElement {
   const form = document.createElement('form');
   form.classList.add('todo-form');
@@ -10,6 +13,8 @@ export default function TodoForm(): HTMLFormElement {
   input.classList.add('todo-input');
   input.name = 'todo';
   input.placeholder = 'Введите задачу';
+  input.minLength = MIN_TODO_LENGTH;
+  input.maxLength = MAX_TODO_LENGTH;
 
   const checkbox = Checkbox('is-done', 'Задача выполнена');
 
