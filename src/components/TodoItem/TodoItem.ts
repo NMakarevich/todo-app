@@ -13,7 +13,7 @@ export default function TodoItem(todoItem: TodoItemType, onChange: OnChangeTodo)
     item.classList.add('done');
   }
 
-  item.dataset.id = id;
+  item.id = id;
 
   const checkbox = Checkbox('', isDone);
 
