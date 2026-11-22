@@ -1,55 +1,43 @@
-export default function TodoList(todos: unknown[]) {
-  const copyTodos = [...todos];
-  console.log(copyTodos);
+import type { ChangeType, TodoItemType } from '../TodoItem/types.ts';
+import TodoItem from '../TodoItem/TodoItem.ts';
 
+import './TodoList.css';
+import { RadioButton } from '../Radio/Radio.ts';
+import Input from '../Input/Input.ts';
+import type { UpdateLocalStorage } from './types.ts';
+
+export default function TodoList(todos: TodoItemType[], updateLocalStorage: UpdateLocalStorage) {
+  let copyTodos = [...todos];
   const todosContainer = document.createElement('div');
   todosContainer.classList.add('todos');
 
   const controls = document.createElement('div');
-  controls.classList.add('todo-list_controls');
+  controls.classList.add('controls');
 
   const radioFilters = document.createElement('div');
-  const radioAll = document.createElement('input');
-  radioAll.type = 'radio';
-  radioAll.classList.add('radio');
-  radioAll.id = 'radio-all';
-  radioAll.name = 'todo-radio';
+  radioFilters.classList.add('radio-filters');
 
-  const radioAllLabel = document.createElement('label');
-  radioAllLabel.classList.add('radio-label');
-  radioAllLabel.htmlFor = 'radio-all';
-  radioAllLabel.textContent = 'Все';
-  radioAllLabel.append(radioAll);
-
-  const radioIncompleted = document.createElement('input');
-  radioIncompleted.type = 'radio';
-  radioIncompleted.classList.add('radio');
-  radioIncompleted.id = 'radio-incomplete';
-  radioIncompleted.name = 'todo-radio';
-
-  const radioIncompletedLabel = document.createElement('label');
-  radioIncompletedLabel.classList.add('radio-label');
-  radioIncompletedLabel.htmlFor = 'radio-incompleted';
-  radioIncompletedLabel.textContent = 'Не выполненные';
-  radioIncompletedLabel.append(radioIncompleted);
-
-  const radioCompleted = document.createElement('input');
-  radioCompleted.type = 'radio';
-  radioCompleted.classList.add('radio');
-  radioCompleted.id = 'radio-completed';
-  radioCompleted.name = 'todo-radio';
-
-  const radioCompletedLabel = document.createElement('label');
-  radioCompletedLabel.classList.add('radio-label');
-  radioCompletedLabel.htmlFor = 'radio-completed';
-  radioCompletedLabel.textContent = 'Выполненные';
-  radioCompletedLabel.append(radioCompleted);
+  const [radioAll, radioAllLabel] = RadioButton({
+    name: 'todo-radio',
+    id: 'all',
+    label: 'Все',
+    checked: true,
+  });
+  const [radioIncompleted, radioIncompletedLabel] = RadioButton({
+    name: 'todo-radio',
+    id: 'incompleted',
+    label: 'Невыполненные',
+  });
+  const [radioCompleted, radioCompletedLabel] = RadioButton({
+    name: 'todo-radio',
+    id: 'completed',
+    label: 'Выполненные',
+  });
 
   radioFilters.append(radioAllLabel, radioIncompletedLabel, radioCompletedLabel);
 
-  const filterInput = document.createElement('input');
+  const filterInput = Input();
   filterInput.type = 'text';
-  filterInput.classList.add('input', 'filter-input');
   filterInput.placeholder = 'Поиск среди задач';
 
   controls.append(radioFilters, filterInput);
@@ -87,24 +75,86 @@ export default function TodoList(todos: unknown[]) {
   completedContainer.append(completedTodosHeading, noCompletedTodos, completedTodosList);
 
   todosContainer.append(controls, incompletedContainer, completedContainer);
-  //
-  // function renderTodos() {
-  //   const incompletedTodos = [...copyTodos.filter((todo) => !todo.isDone)];
-  //   const completedTodos = [...copyTodos.filter((todo) => todo.isDone)];
-  //   if (incompletedTodos.length === 0) {
-  //     noIncompletedTodos.classList.remove('hidden');
-  //   } else {
-  //     noIncompletedTodos.classList.add('hidden');
-  //     incompletedTodosList.append(...incompletedTodos.map((todo) => TodoItem(todo)));
-  //   }
-  //
-  //   if (completedTodos.length === 0) {
-  //     noCompletedTodos.classList.remove('hidden');
-  //   } else {
-  //     noCompletedTodos.classList.add('hidden');
-  //     completedTodosList.append(...completedTodos.map((todo) => TodoItem(todo)));
-  //   }
-  // }
+
+  function onChangeTodo(change: ChangeType) {
+    if (change.type === 'update') {
+      const todoIndex = copyTodos.findIndex((item) => item.id === change.todo.id);
+      if (todoIndex === -1) return;
+      copyTodos[todoIndex] = { ...change.todo };
+    }
+    if (change.type === 'delete') {
+      copyTodos = copyTodos.filter((todo) => todo.id !== change.id);
+    }
+    renderTodos(copyTodos);
+    updateLocalStorage(copyTodos);
+  }
+
+  [radioAll, radioIncompleted, radioCompleted].forEach((checkbox) => {
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        const checkboxId = checkbox.id;
+
+        switch (checkboxId) {
+          case 'all':
+            incompletedContainer.classList.remove('hidden');
+            completedContainer.classList.remove('hidden');
+            break;
+          case 'incompleted':
+            incompletedContainer.classList.remove('hidden');
+            completedContainer.classList.add('hidden');
+            break;
+          case 'completed':
+            incompletedContainer.classList.add('hidden');
+            completedContainer.classList.remove('hidden');
+            break;
+        }
+      }
+    });
+  });
+
+  filterInput.addEventListener('input', (event: Event) => {
+    const { target } = event;
+    if (target instanceof HTMLInputElement) {
+      if (target.value) {
+        const filteredTodos = copyTodos.filter((todo) =>
+          todo.todo.toLowerCase().includes(target.value.toLowerCase())
+        );
+        renderTodos(filteredTodos);
+      } else {
+        renderTodos(copyTodos);
+      }
+    }
+  });
+
+  function renderTodos(todos: TodoItemType[]) {
+    const incompletedTodos = [...todos.filter((todo) => !todo.isDone)];
+    const completedTodos = [...todos.filter((todo) => todo.isDone)];
+    if (incompletedTodos.length === 0) {
+      noIncompletedTodos.classList.remove('hidden');
+      incompletedTodosList.classList.add('hidden');
+    } else {
+      noIncompletedTodos.classList.add('hidden');
+      incompletedTodosList.classList.remove('hidden');
+    }
+
+    incompletedTodosList.replaceChildren(
+      ...incompletedTodos.map((todo) => TodoItem(todo, onChangeTodo))
+    );
+
+    if (completedTodos.length === 0) {
+      noCompletedTodos.classList.remove('hidden');
+      completedTodosList.classList.add('hidden');
+    } else {
+      noCompletedTodos.classList.add('hidden');
+      completedTodosList.classList.remove('hidden');
+    }
+
+    completedTodosList.replaceChildren(
+      ...completedTodos.map((todo) => TodoItem(todo, onChangeTodo))
+    );
+  }
+
+  renderTodos(copyTodos);
 
   return todosContainer;
 }
