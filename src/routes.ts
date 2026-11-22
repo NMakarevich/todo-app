@@ -1,5 +1,6 @@
 import type { Routes } from './utils/router/types.ts';
 import { createCalendarPage } from './pages/CalendarPage/CalendarPage.ts';
+import TodoPage from './pages/TodoPage/TodoPage.ts';
 
 export const routes: Routes = [
   {
@@ -13,5 +14,9 @@ export const routes: Routes = [
   {
     path: 'calendar',
     component: createCalendarPage,
+  },
+  {
+    path: 'todos',
+    component: TodoPage,
   },
 ];
