@@ -16,7 +16,8 @@ export default function TodoPage() {
     window.location.href = '/calendar';
   }
 
-  const todos = getFromLocalStorage<TodoItemType[]>(dateString, []);
+  const storage = getFromLocalStorage<Record<string, TodoItemType[]>>('todos', {});
+  const todos = storage[dateString] ?? [];
 
   const todoPage = document.createElement('div');
   todoPage.className = 'todo-page';
@@ -32,7 +33,8 @@ export default function TodoPage() {
   }
 
   function updateLocalStorage(todos: TodoItemType[]) {
-    saveToLocalStorage(dateString, todos);
+    storage[dateString] = [...todos];
+    saveToLocalStorage('todos', storage);
   }
 
   const { todosContainer, updateTodos } = TodoList(todos, updateLocalStorage);
