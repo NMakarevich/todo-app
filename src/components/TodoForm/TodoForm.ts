@@ -4,7 +4,7 @@ import Input from '../Input/Input.ts';
 import type { OnSubmit } from './types.ts';
 
 const MIN_TODO_LENGTH = 5;
-const MAX_TODO_LENGTH = 255;
+const MAX_TODO_LENGTH = 128;
 
 export default function TodoForm(onSubmit: OnSubmit): HTMLFormElement {
   const form = document.createElement('form');
