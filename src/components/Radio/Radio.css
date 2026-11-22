@@ -1,0 +1,23 @@
+.radio-label {
+  padding: 0.5rem;
+  background-color: #e3edf9;
+  border: 1px solid #d0e0f0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.radio-label:hover {
+  border-color: #1d63b8;
+}
+
+.radio-label:has(.radio:checked) {
+  background-color: #8db5e3;
+}
+
+.radio {
+  position: absolute;
+  width: 0;
+  height: 0;
+  appearance: none;
+}
