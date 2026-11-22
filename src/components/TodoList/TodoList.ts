@@ -4,9 +4,12 @@ import TodoItem from '../TodoItem/TodoItem.ts';
 import './TodoList.css';
 import { RadioButton } from '../Radio/Radio.ts';
 import Input from '../Input/Input.ts';
-import type { UpdateLocalStorage } from './types.ts';
+import type { ReturnTodoList, UpdateLocalStorage } from './types.ts';
 
-export default function TodoList(todos: TodoItemType[], updateLocalStorage: UpdateLocalStorage) {
+export default function TodoList(
+  todos: TodoItemType[],
+  updateLocalStorage: UpdateLocalStorage
+): ReturnTodoList {
   let copyTodos = [...todos];
   const todosContainer = document.createElement('div');
   todosContainer.classList.add('todos');
@@ -75,6 +78,11 @@ export default function TodoList(todos: TodoItemType[], updateLocalStorage: Upda
   completedContainer.append(completedTodosHeading, noCompletedTodos, completedTodosList);
 
   todosContainer.append(controls, incompletedContainer, completedContainer);
+
+  function updateTodos(todos: TodoItemType[]) {
+    copyTodos = [...todos];
+    renderTodos(copyTodos);
+  }
 
   function onChangeTodo(change: ChangeType) {
     if (change.type === 'update') {
@@ -156,5 +164,5 @@ export default function TodoList(todos: TodoItemType[], updateLocalStorage: Upda
 
   renderTodos(copyTodos);
 
-  return todosContainer;
+  return { todosContainer, updateTodos } as const;
 }
