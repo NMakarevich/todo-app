@@ -3,7 +3,7 @@ import Checkbox from '../Checkbox/Checkbox.ts';
 import Input from '../Input/Input.ts';
 
 const MIN_TODO_LENGTH = 5;
-const MAX_TODO_LENGTH = 255;
+const MAX_TODO_LENGTH = 128;
 
 export default function TodoForm(): HTMLFormElement {
   const form = document.createElement('form');
