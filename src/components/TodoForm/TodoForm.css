@@ -9,6 +9,11 @@
   border-radius: 8px;
 }
 
+.input.todo-input {
+  flex: 1;
+  max-width: unset;
+}
+
 .button {
   padding: 0.5rem;
   background-color: #1d63b8;
