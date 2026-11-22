@@ -1,0 +1,43 @@
+import { getFromLocalStorage, saveToLocalStorage } from '../../utils/localStorage.ts';
+import type { TodoItemType } from '../TodoItem/types.ts';
+import TodoForm from '../TodoForm/TodoForm.ts';
+
+import './TodoPage.css';
+import TodoList from '../TodoList/TodoList.ts';
+
+export default function TodoPage() {
+  const dateQuery = window.location.search;
+  if (!dateQuery) {
+    window.location.href = '/calendar';
+  }
+
+  const dateString = dateQuery.substring(1).split('&')[0];
+  if (new Date(dateString).toString() === 'Invalid Date') {
+    window.location.href = '/calendar';
+  }
+
+  const todos = getFromLocalStorage<TodoItemType[]>(dateString, []);
+
+  const todoPage = document.createElement('div');
+  todoPage.className = 'todo-page';
+
+  const pageHeading = document.createElement('h1');
+  pageHeading.classList.add('page-title');
+  pageHeading.textContent = `Список задач на ${new Date(dateString).toLocaleDateString('ru-RU')}`;
+
+  function addNewTodo(newTodo: TodoItemType) {
+    todos.push(newTodo);
+    updateLocalStorage(todos);
+    updateTodos(todos);
+  }
+
+  function updateLocalStorage(todos: TodoItemType[]) {
+    saveToLocalStorage(dateString, todos);
+  }
+
+  const { todosContainer, updateTodos } = TodoList(todos, updateLocalStorage);
+
+  todoPage.append(pageHeading, TodoForm(addNewTodo), todosContainer);
+
+  return todoPage;
+}
