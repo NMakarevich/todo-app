@@ -16,14 +16,15 @@ export default function TodoForm(): HTMLFormElement {
   input.minLength = MIN_TODO_LENGTH;
   input.maxLength = MAX_TODO_LENGTH;
 
-  const checkbox = Checkbox('Задача выполнена');
+  const [checkbox, checkboxLabel] = Checkbox('Задача выполнена');
+  checkbox.name = 'is-done';
 
   const createTodoBtn = document.createElement('button');
   createTodoBtn.classList.add('button', 'todo-submit');
   createTodoBtn.type = 'submit';
   createTodoBtn.textContent = 'Добавить';
 
-  form.append(input, checkbox, createTodoBtn);
+  form.append(input, checkboxLabel, createTodoBtn);
 
   // Move event listener to TodoPage after creation page
   form.addEventListener('submit', (event) => {
