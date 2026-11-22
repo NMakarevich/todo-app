@@ -15,7 +15,7 @@ export default function TodoItem(todoItem: TodoItemType, onChange: OnChangeTodo)
 
   item.id = id;
 
-  const checkbox = Checkbox('', isDone);
+  const [checkbox] = Checkbox('', isDone);
 
   const inputWrapper = document.createElement('div');
   inputWrapper.classList.add('input-wrapper');

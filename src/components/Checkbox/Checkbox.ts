@@ -12,5 +12,5 @@ export default function Checkbox(labelText?: string, checked: boolean = false) {
 
   checkboxLabel.appendChild(checkbox);
 
-  return labelText ? checkboxLabel : checkbox;
+  return [checkbox, checkboxLabel] as const;
 }
