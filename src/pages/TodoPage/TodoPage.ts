@@ -1,9 +1,9 @@
 import { getFromLocalStorage, saveToLocalStorage } from '../../utils/localStorage.ts';
-import type { TodoItemType } from '../TodoItem/types.ts';
-import TodoForm from '../TodoForm/TodoForm.ts';
+import type { TodoItemType } from '../../components/TodoItem/types.ts';
+import TodoForm from '../../components/TodoForm/TodoForm.ts';
 
 import './TodoPage.css';
-import TodoList from '../TodoList/TodoList.ts';
+import TodoList from '../../components/TodoList/TodoList.ts';
 
 export default function TodoPage() {
   const dateQuery = window.location.search;
