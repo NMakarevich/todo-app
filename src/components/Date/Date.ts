@@ -1,7 +1,11 @@
 import './Date.css';
 import { createBadge } from '../Badge/Badge.ts';
 
-export const createDate = (date: Date, taskCount: number): HTMLElement => {
+export const createDate = (
+  date: Date,
+  taskCount: number,
+  onDateClick?: (date: Date) => void
+): HTMLElement => {
   const cell = document.createElement('div');
   cell.className = 'month-day-cell';
 
@@ -19,6 +23,10 @@ export const createDate = (date: Date, taskCount: number): HTMLElement => {
     cell.classList.add('has-todos');
     const badge = createBadge(taskCount);
     cell.append(badge);
+  }
+
+  if (onDateClick) {
+    cell.addEventListener('click', () => onDateClick(date));
   }
 
   return cell;
