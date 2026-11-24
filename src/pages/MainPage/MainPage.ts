@@ -80,8 +80,7 @@ export const createMainPage = (): HTMLElement => {
   startBtn.className = 'start-btn';
   startBtn.textContent = 'Перейти к календарю';
   startBtn.addEventListener('click', () => {
-    window.history.pushState({}, '', '/calendar');
-    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.location.href = '/calendar';
   });
 
   page.append(title, subtitle, aboutSection, teamSection, startBtn);
