@@ -21,5 +21,10 @@ export const createDate = (date: Date, taskCount: number): HTMLElement => {
     cell.append(badge);
   }
 
+  cell.addEventListener('click', () => {
+    const selectedDateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    window.location.href = `/todos?date=${selectedDateKey}`;
+  });
+
   return cell;
 };
