@@ -1,0 +1,103 @@
+.main-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.main-title {
+  font-size: 3rem;
+  color: #0b3d91;
+  margin-bottom: 1rem;
+}
+
+.main-subtitle {
+  font-size: 1.2rem;
+  color: #555;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+.main-section {
+  background-color: #dbe7f5;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+.main-section h2 {
+  color: #0b3d91;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.main-section p {
+  color: #333;
+  line-height: 1.6;
+}
+
+.team-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.member-card {
+  background-color: #f4f8fc;
+  border: 1px solid #b8cce4;
+  border-radius: 8px;
+  padding: 1.5rem;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-card h3 {
+  color: #0b3d91;
+  margin: 0 0 1rem;
+}
+
+.member-roles {
+  list-style-type: disc;
+  padding-left: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  color: #555;
+  font-size: 0.9rem;
+  flex-grow: 1;
+}
+
+.member-roles li {
+  margin-bottom: 0.25rem;
+}
+
+.github-link {
+  color: #1e3a8a;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: auto;
+}
+
+.github-link:hover {
+  text-decoration: underline;
+}
+
+.start-btn {
+  margin-top: 2rem;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  background-color: #0b3d91;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.start-btn:hover {
+  background-color: #082d6d;
+}

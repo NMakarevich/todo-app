@@ -1,15 +1,12 @@
 import type { Routes } from './utils/router/types.ts';
+import { createMainPage } from './pages/MainPage/MainPage.ts';
 import { createCalendarPage } from './pages/CalendarPage/CalendarPage.ts';
 import TodoPage from './pages/TodoPage/TodoPage.ts';
 
 export const routes: Routes = [
   {
     path: '',
-    component: () => {
-      const p = document.createElement('p');
-      p.textContent = 'Главная страница';
-      return p;
-    },
+    component: createMainPage,
   },
   {
     path: 'calendar',
