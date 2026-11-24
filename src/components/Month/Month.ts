@@ -54,15 +54,7 @@ export const createMonth = (year: number, month: number): HTMLElement => {
     const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
     const taskCount = todos && todos[dateKey] ? todos[dateKey].length : 0;
-
-    const dateCell = createDate(currentDate, taskCount, (clickedDate) => {
-      const selectedDateKey = `${clickedDate.getFullYear()}-${String(clickedDate.getMonth() + 1).padStart(2, '0')}-${String(clickedDate.getDate()).padStart(2, '0')}`;
-
-      localStorage.setItem('selectedDate', selectedDateKey);
-
-      window.history.pushState({}, '', '/todos');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    });
+    const dateCell = createDate(currentDate, taskCount);
 
     grid.append(dateCell);
   }

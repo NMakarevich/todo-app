@@ -1,11 +1,7 @@
 import './Date.css';
 import { createBadge } from '../Badge/Badge.ts';
 
-export const createDate = (
-  date: Date,
-  taskCount: number,
-  onDateClick?: (date: Date) => void
-): HTMLElement => {
+export const createDate = (date: Date, taskCount: number): HTMLElement => {
   const cell = document.createElement('div');
   cell.className = 'month-day-cell';
 
@@ -25,9 +21,12 @@ export const createDate = (
     cell.append(badge);
   }
 
-  if (onDateClick) {
-    cell.addEventListener('click', () => onDateClick(date));
-  }
+  cell.addEventListener('click', () => {
+    const selectedDateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    localStorage.setItem('selectedDate', selectedDateKey);
+    window.history.pushState({}, '', '/todos');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
 
   return cell;
 };
