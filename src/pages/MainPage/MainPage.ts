@@ -34,15 +34,21 @@ export const createMainPage = (): HTMLElement => {
   const teamGrid = document.createElement('div');
   teamGrid.className = 'team-grid';
 
-  const createMemberCard = (name: string, role: string, github: string) => {
+  const createMemberCard = (name: string, roles: string[], github: string) => {
     const card = document.createElement('div');
     card.className = 'member-card';
 
     const memberName = document.createElement('h3');
     memberName.textContent = name;
 
-    const memberRole = document.createElement('p');
-    memberRole.textContent = role;
+    const rolesList = document.createElement('ul');
+    rolesList.className = 'member-roles';
+
+    roles.forEach((role) => {
+      const roleItem = document.createElement('li');
+      roleItem.textContent = role;
+      rolesList.append(roleItem);
+    });
 
     const memberLink = document.createElement('a');
     memberLink.href = github;
@@ -51,13 +57,21 @@ export const createMainPage = (): HTMLElement => {
     memberLink.className = 'github-link';
     memberLink.textContent = 'Профиль GitHub';
 
-    card.append(memberName, memberRole, memberLink);
+    card.append(memberName, rolesList, memberLink);
     return card;
   };
 
   teamGrid.append(
-    createMemberCard('Николай Макаревич', 'Разработчик', 'https://github.com/NMakarevich'),
-    createMemberCard('marik98', 'Разработчик', 'https://github.com/marik98')
+    createMemberCard(
+      'Николай Макаревич',
+      ['Инициализация проекта', 'Роутинг', 'LocalStorage', 'Страница задач', 'Тесты'],
+      'https://github.com/NMakarevich'
+    ),
+    createMemberCard(
+      'Марина Кашуба',
+      ['Дизайн', 'Главная страница', 'Страница календаря', 'Навигация'],
+      'https://github.com/marik98'
+    )
   );
 
   teamSection.append(teamTitle, teamGrid);

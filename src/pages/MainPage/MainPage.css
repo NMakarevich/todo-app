@@ -89,3 +89,16 @@
 .start-btn:hover {
   background-color: #082d6d;
 }
+
+.member-roles {
+  list-style-type: disc;
+  padding-left: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.member-roles li {
+  margin-bottom: 0.2rem;
+}
