@@ -4,8 +4,14 @@
   justify-content: center;
   gap: 1rem;
   padding: 1rem;
+  width: 100%;
   background-color: #e3edf9;
   border-radius: 8px;
+}
+
+.input.todo-input {
+  flex: 1;
+  max-width: unset;
 }
 
 .button {
