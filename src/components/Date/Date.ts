@@ -23,9 +23,7 @@ export const createDate = (date: Date, taskCount: number): HTMLElement => {
 
   cell.addEventListener('click', () => {
     const selectedDateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-    localStorage.setItem('selectedDate', selectedDateKey);
-    window.history.pushState({}, '', '/todos');
-    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.location.href = `/todos?date=${selectedDateKey}`;
   });
 
   return cell;
