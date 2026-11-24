@@ -6,25 +6,34 @@ import './TodoPage.css';
 import TodoList from '../../components/TodoList/TodoList.ts';
 
 export default function TodoPage() {
-  const dateQuery = window.location.search;
+  const dateQuery = window.location.search.substring(1);
   if (!dateQuery) {
-    window.location.href = '/calendar';
+    window.location.replace('/calendar');
   }
 
-  const dateString = dateQuery.substring(1).split('&')[0];
-  if (new Date(dateString).toString() === 'Invalid Date') {
-    window.location.href = '/calendar';
+  const queries = dateQuery.split('&').reduce(
+    (obj, query) => {
+      const [key, value] = query.split('=');
+      obj[key] = value;
+      return obj;
+    },
+    {} as Record<string, string>
+  );
+
+  const date = queries['date'];
+  if (!date || new Date(date).toString() === 'Invalid Date') {
+    window.location.replace('/calendar');
   }
 
   const storage = getFromLocalStorage<Record<string, TodoItemType[]>>('todos', {});
-  const todos = storage[dateString] ?? [];
+  const todos = storage[date] ?? [];
 
   const todoPage = document.createElement('div');
   todoPage.className = 'todo-page';
 
   const pageHeading = document.createElement('h1');
   pageHeading.classList.add('page-title');
-  pageHeading.textContent = `Список задач на ${new Date(dateString).toLocaleDateString('ru-RU')}`;
+  pageHeading.textContent = `Список задач на ${new Date(date).toLocaleDateString('ru-RU')}`;
 
   function addNewTodo(newTodo: TodoItemType) {
     todos.push(newTodo);
@@ -33,7 +42,7 @@ export default function TodoPage() {
   }
 
   function updateLocalStorage(todos: TodoItemType[]) {
-    storage[dateString] = [...todos];
+    storage[date] = [...todos];
     saveToLocalStorage('todos', storage);
   }
 
