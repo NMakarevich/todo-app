@@ -5,3 +5,7 @@
   gap: 1rem;
   width: 100%;
 }
+
+.page-title {
+  color: var(--heading);
+}

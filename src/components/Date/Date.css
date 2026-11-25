@@ -4,24 +4,24 @@
   justify-content: center;
   align-items: center;
   min-height: 40px;
-  background-color: #f4f8fc;
-  border: 1px solid #d0e0f0;
+  background-color: var(--card-background);
+  border: 1px solid var(--card-border);
   border-radius: 6px;
-  color: #333;
+  color: var(--card-text);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .month-day-cell:hover {
-  background-color: #e1ebf7;
+  background-color: var(--card-background-hover);
 }
 
 .month-day-cell.weekend {
-  color: #d32f2f;
+  color: var(--red-text);
 }
 
 .month-day-cell.has-todos {
-  background-color: #b8cce4;
+  background-color: var(--card-background-secondary);
   border-color: #8ba3c7;
   font-weight: bold;
 }
