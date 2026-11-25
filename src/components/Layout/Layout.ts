@@ -1,4 +1,5 @@
 import './Layout.css';
+import ToggleTheme from '../ToggleTheme/ToggleTheme.ts';
 
 export const createLayout = (): HTMLElement => {
   const layout = document.createElement('div');
@@ -30,7 +31,7 @@ export const createLayout = (): HTMLElement => {
     year: 'numeric',
   });
 
-  header.append(nav, dateInfo);
+  header.append(nav, dateInfo, ToggleTheme());
 
   const main = document.createElement('main');
   main.className = 'app-main';
