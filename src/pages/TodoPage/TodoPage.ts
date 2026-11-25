@@ -36,9 +36,7 @@ export default function TodoPage() {
   pageHeading.textContent = `Список задач на ${new Date(date).toLocaleDateString('ru-RU')}`;
 
   function addNewTodo(newTodo: TodoItemType) {
-    todos.push(newTodo);
-    updateLocalStorage(todos);
-    updateTodos(todos);
+    updateTodos(newTodo);
   }
 
   function updateLocalStorage(todos: TodoItemType[]) {
