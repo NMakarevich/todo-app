@@ -5,10 +5,10 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background-color: #f4f8fc;
-  border: 1px solid #b8cce4;
+  background-color: var(--input-background);
+  border: 1px solid var(--input-border);
   border-radius: 8px;
-  color: #333;
+  color: var(--section-text);
 }
 
 .done {
@@ -34,7 +34,7 @@
   width: 100%;
   max-width: unset;
   padding: 0.5rem;
-  background-color: #e3edf9;
+  background-color: var(--input-edit);
 }
 
 .read,
@@ -47,6 +47,7 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
+  color: var(--section-text);
 }
 
 .hidden {
