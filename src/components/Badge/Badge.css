@@ -2,7 +2,7 @@
   position: absolute;
   top: -6px;
   right: -6px;
-  color: #fff;
+  color: var(--badge-text);
   border-radius: 9px;
   min-width: 18px;
   height: 18px;
@@ -16,7 +16,7 @@
 }
 
 .badge-danger {
-  background-color: #d32f2f;
+  background-color: var(--red-text);
 }
 
 .badge-success {
