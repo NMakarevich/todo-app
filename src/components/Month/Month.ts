@@ -53,8 +53,11 @@ export const createMonth = (year: number, month: number): HTMLElement => {
     const currentDate = new Date(year, month - 1, day);
     const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
-    const taskCount = todos && todos[dateKey] ? todos[dateKey].length : 0;
-    const dateCell = createDate(currentDate, taskCount);
+    const tasks = todos && todos[dateKey] ? (todos[dateKey] as Array<{ completed?: boolean }>) : [];
+    const total = tasks.length;
+    const completed = tasks.filter((t) => t.completed).length;
+
+    const dateCell = createDate(currentDate, { total, completed });
 
     grid.append(dateCell);
   }
