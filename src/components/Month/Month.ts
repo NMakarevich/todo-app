@@ -1,6 +1,6 @@
 import { getFromLocalStorage } from '../../utils/localStorage.ts';
 import { createDate } from '../Date/Date.ts';
-import type { TodoItemType } from '../TodoItem/types.ts'; // <-- Проверь правильность пути!
+import type { TodoItemType } from '../TodoItem/types.ts';
 import './Month.css';
 
 export const getMonthData = (
@@ -43,7 +43,6 @@ export const createMonth = (year: number, month: number): HTMLElement => {
 
   const { startOffset, daysInMonth } = getMonthData(year, month);
 
-  // Указываем правильный тип, чтобы TypeScript помогал нам дальше
   const todos = getFromLocalStorage<Record<string, TodoItemType[]>>('todos', {});
 
   for (let i = 0; i < startOffset; i++) {
@@ -56,7 +55,6 @@ export const createMonth = (year: number, month: number): HTMLElement => {
     const currentDate = new Date(year, month - 1, day);
     const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
-    // Та самая чистая строчка без "as", которую подтвердил напарник
     const tasks = todos && todos[dateKey] ? todos[dateKey] : [];
 
     const total = tasks.length;
