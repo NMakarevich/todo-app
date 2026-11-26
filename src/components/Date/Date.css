@@ -22,7 +22,7 @@
 
 .month-day-cell.has-todos {
   background-color: var(--card-background-secondary);
-  border-color: #8ba3c7;
+  border-color: var(--card-border-secondary);
   font-weight: bold;
 }
 
