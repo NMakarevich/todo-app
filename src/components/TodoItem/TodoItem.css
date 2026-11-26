@@ -32,6 +32,7 @@
 
 .todo {
   width: 100%;
+  min-width: unset;
   max-width: unset;
   padding: 0.5rem;
   background-color: var(--input-edit);
