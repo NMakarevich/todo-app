@@ -24,11 +24,24 @@ export const createLayout = (): HTMLElement => {
 
   const dateInfo = document.createElement('div');
   dateInfo.className = 'app-header-date';
-  dateInfo.textContent = new Date().toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+
+  const updateClock = () => {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ru-RU', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    const timeStr = now.toLocaleTimeString('ru-RU', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    dateInfo.textContent = `${dateStr} | ${timeStr}`;
+  };
+
+  updateClock();
+  setInterval(updateClock, 1000);
 
   header.append(nav, dateInfo);
 
