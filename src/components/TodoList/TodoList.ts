@@ -79,8 +79,9 @@ export default function TodoList(
 
   todosContainer.append(controls, incompletedContainer, completedContainer);
 
-  function updateTodos(todos: TodoItemType[]) {
-    copyTodos = [...todos];
+  function updateTodos(todo: TodoItemType) {
+    copyTodos = [...copyTodos, todo];
+    updateLocalStorage(copyTodos);
     renderTodos(copyTodos);
   }
 
