@@ -1,7 +1,10 @@
 import './Date.css';
 import { createBadge } from '../Badge/Badge.ts';
 
-export const createDate = (date: Date, taskCount: number): HTMLElement => {
+export const createDate = (
+  date: Date,
+  stats: { total: number; completed: number }
+): HTMLElement => {
   const cell = document.createElement('div');
   cell.className = 'month-day-cell';
 
@@ -15,9 +18,9 @@ export const createDate = (date: Date, taskCount: number): HTMLElement => {
     cell.classList.add('weekend');
   }
 
-  if (taskCount > 0) {
+  if (stats.total > 0) {
     cell.classList.add('has-todos');
-    const badge = createBadge(taskCount);
+    const badge = createBadge(stats.completed, stats.total);
     cell.append(badge);
   }
 
