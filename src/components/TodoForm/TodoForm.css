@@ -1,0 +1,29 @@
+.todo-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  width: 100%;
+  background-color: var(--section-background);
+  border-radius: 8px;
+}
+
+.input.todo-input {
+  flex: 1;
+  max-width: unset;
+}
+
+.button {
+  padding: 0.5rem;
+  background-color: var(--button-background);
+  border-color: transparent;
+  border-radius: 6px;
+  color: var(--button-text);
+  transition: background-color 0.3s;
+}
+
+.button:hover {
+  background-color: var(--button-background-hover);
+}

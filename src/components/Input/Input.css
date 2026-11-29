@@ -1,0 +1,24 @@
+.input {
+  padding: 1rem 0.5rem;
+  max-width: 400px;
+  min-width: 200px;
+  width: 100%;
+  background-color: var(--input-background);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  color: var(--section-text);
+  transition: border-color 0.3s;
+}
+
+.input:hover {
+  border-color: var(--input-border-hover);
+}
+
+.input:focus {
+  border-color: var(--input-border-hover);
+  outline: none;
+}
+
+.input.invalid {
+  border-color: var(--red-text);
+}

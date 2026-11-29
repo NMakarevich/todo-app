@@ -1,0 +1,14 @@
+.calendar-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.calendar-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.calendar-month-container {
+  width: 100%;
+}

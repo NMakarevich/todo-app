@@ -1,0 +1,31 @@
+.month-day-cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  background-color: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  color: var(--card-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.month-day-cell:hover {
+  background-color: var(--card-background-hover);
+}
+
+.month-day-cell.weekend {
+  color: var(--red-text);
+}
+
+.month-day-cell.has-todos {
+  background-color: var(--card-background-secondary);
+  border-color: var(--card-border-secondary);
+  font-weight: bold;
+}
+
+.day-number {
+  pointer-events: none;
+}

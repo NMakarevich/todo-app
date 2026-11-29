@@ -1,0 +1,20 @@
+.custom-select {
+  position: relative;
+  padding: 0.5rem 2rem 0.5rem 1rem;
+  border: 1px solid var(--select-border);
+  border-radius: 6px;
+  background-color: var(--select-background);
+  color: var(--section-text);
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: var(--select-icon);
+  background-repeat: no-repeat;
+  background-position: right 0.7rem top 50%;
+  background-size: 0.65rem auto;
+}
+
+.custom-select:hover {
+  background-color: var(--select-background-hover);
+}
