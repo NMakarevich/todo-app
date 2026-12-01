@@ -19,4 +19,4 @@ Todo App - планировщик задач.
 1. [Деплой](https://rss-todo-app.netlify.app/)
 2. [Репозиторий](https://github.com/NMakarevich/todo-app)
 3. [Доска](https://github.com/users/NMakarevich/projects/5)
-4. [Интервью](https://disk.yandex.ru/i/e9yrvL43dNndhg)
+4. [Интервью](https://disk.yandex.ru/i/9HxmN-0ccqa5Gw)
